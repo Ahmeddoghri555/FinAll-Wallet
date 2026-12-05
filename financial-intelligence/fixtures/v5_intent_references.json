@@ -1,0 +1,94 @@
+{
+  "version": "v5-dev-1",
+  "purpose": "Hand-authored fictional development reference texts for offline experiments only",
+  "examples": [
+    {
+      "intent": "income",
+      "text": "Combien de ventes encaissées ?"
+    },
+    {
+      "intent": "income",
+      "text": "قدّاش دخلت من البيوعات؟"
+    },
+    {
+      "intent": "expenses",
+      "text": "Quels frais ont été payés ?"
+    },
+    {
+      "intent": "expenses",
+      "text": "Win mchew masroufi ?"
+    },
+    {
+      "intent": "cashflow",
+      "text": "Quel est le solde après les dépenses ?"
+    },
+    {
+      "intent": "cashflow",
+      "text": "شنوة قعد في السيولة؟"
+    },
+    {
+      "intent": "allocation",
+      "text": "Répartir ma dernière vente"
+    },
+    {
+      "intent": "allocation",
+      "text": "كيفاش نقسم فلوس البيعة؟"
+    },
+    {
+      "intent": "forecast",
+      "text": "Que prévoir pour le mois à venir ?"
+    },
+    {
+      "intent": "forecast",
+      "text": "chhar jey chnowa nestanna"
+    },
+    {
+      "intent": "savings",
+      "text": "Combien économiser pour mon objectif ?"
+    },
+    {
+      "intent": "savings",
+      "text": "قداش نوفر كل شهر؟"
+    },
+    {
+      "intent": "financing",
+      "text": "Comparer les échéances du financement"
+    },
+    {
+      "intent": "financing",
+      "text": "najem nokhudh qard ?"
+    },
+    {
+      "intent": "investment",
+      "text": "Étudier l'achat d'un équipement"
+    },
+    {
+      "intent": "investment",
+      "text": "شنوة يصير كان شريت ماكينة؟"
+    },
+    {
+      "intent": "risks",
+      "text": "Quelles alertes de liquidité ?"
+    },
+    {
+      "intent": "risks",
+      "text": "فما عجز قريب؟"
+    },
+    {
+      "intent": "readiness",
+      "text": "Quels justificatifs manquent au dossier ?"
+    },
+    {
+      "intent": "readiness",
+      "text": "شنوة لازم للملف؟"
+    },
+    {
+      "intent": "passport",
+      "text": "Afficher mon passeport financier"
+    },
+    {
+      "intent": "passport",
+      "text": "نحب نشوف جواز مالي"
+    }
+  ]
+}

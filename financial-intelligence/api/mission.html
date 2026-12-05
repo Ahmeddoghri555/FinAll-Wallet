@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jisra · Mission Control</title><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="mission-body"><main>
+  <header class="page-intro"><p class="eyebrow"><span class="status-dot"></span> JISRA AI · DÉMONSTRATION LOCALE</p><h1>Mission Control</h1><p>Suivez les événements du portefeuille, les calculs et les vérifications enregistrées.</p></header>
+  <section class="panel"><div class="panel-heading"><h2>État des services</h2><button id="reload" class="button secondary">Actualiser les traces</button></div>
+    <div id="system" class="metrics"></div><p id="report-status" class="feedback" role="status"></p></section>
+  <section class="panel"><div class="panel-heading"><h2>Laboratoire IA · V5</h2><span class="tag">Mesures locales</span></div><div id="ai-window" class="metrics"></div>
+    <div class="score-inputs" id="versions"></div><div class="mission-summary metrics" id="v5-evaluation"></div></section>
+  <section class="panel"><div class="panel-heading"><h2>Latences mesurées</h2><span class="tag">Dernières exécutions</span></div><div id="latency" class="mission-bars"></div></section>
+  <section class="panel"><div class="panel-heading"><h2>Exécutions</h2><span class="tag" id="trace-count"></span></div><div class="table-wrap score-inputs">
+    <table><thead><tr><th>Date</th><th>Outil</th><th>Événement</th><th>Modèle</th><th>Durée (ms)</th><th>Résultat</th><th>Vérification</th></tr></thead><tbody id="activity-log"></tbody></table>
+  </div></section>
+  <section class="panel">
+    <h2>Laboratoire d’événements</h2>
+    <p class="hint">Réutilisez un identifiant de dossier. Répétez une opération avec son identifiant pour vérifier son effet.</p>
+    <details><summary>Créer un dossier de test</summary>
+      <div class="grid score-inputs"><label>Activité <input id="activity" maxlength="120"></label><label>Solde initial (millimes)<input id="opening" inputmode="numeric"></label></div>
+      <label class="score-inputs">Dossier JSON complet (facultatif)<textarea id="raw-dossier" rows="4"></textarea></label>
+      <button class="button secondary score-inputs" id="create-lab">Créer le dossier fictif</button>
+    </details>
+    <div class="grid score-inputs">
+      <label>Identifiant de portefeuille <input id="workspace-id" autocomplete="off"></label>
+      <label>Type <select id="kind"><option value="business_receipt">Vente confirmée</option><option value="operating_expense">Dépense</option>
+        <option value="debt_repayment">Remboursement</option><option value="capital_expenditure">Équipement</option><option value="wallet_recharge">Recharge</option>
+        <option value="provider_failure">Défaillance simulée du modèle</option></select></label>
+      <label>Montant (millimes) <input id="amount" inputmode="numeric"></label>
+      <label>Identifiant de l’événement (facultatif) <input id="event-id" autocomplete="off"></label>
+    </div>
+    <button id="simulate" class="button primary score-inputs">Exécuter le test</button>
+    <p id="lab-status" class="feedback" role="status"></p>
+  </section>
+  <section class="panel"><h2>Laboratoire de modèles</h2>
+    <p class="hint">Comparez les outils déterministes et le modèle local sur une question fictive du dossier sélectionné.</p>
+    <div class="grid mission-settings">
+      <label>Modèle local <select id="provider-model"></select></label>
+      <label>Question fictive <input id="provider-question" maxlength="400"></label>
+    </div>
+    <button id="compare-provider" class="button primary score-inputs">Comparer les réponses</button>
+    <p id="provider-status" class="feedback" role="status"></p><pre id="live-comparison">NOT EXECUTED</pre>
+  </section>
+  <section class="panel"><h2>Rapports de validation</h2><div id="evaluation-summary" class="mission-summary metrics"></div><details class="result-block"><summary>Rapports bruts des tests et des modèles</summary><pre id="quality"></pre><pre id="models"></pre></details></section>
+</main><script>
+const lookup = (id) => document.getElementById(id);
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function reading(label, value) {
+  const card = element("article", null, "metric");
+  card.append(element("span", label), element("strong", value));
+  return card;
+}
+async function query(path, payload, method = "GET") {
+  const response = await fetch(path, { method, headers: payload ? {"Content-Type":"application/json"} : {}, body: payload ? JSON.stringify(payload) : undefined });
+  const data = await response.json();
+  if (!response.ok) throw Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+  return data;
+}
+function integer(raw, allowZero) {
+  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(Number(raw)) || (!allowZero && !Number(raw))) throw Error("Indiquez un entier en millimes.");
+  return Number(raw);
+}
+function localToday() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((value) => String(value).padStart(2, "0")).join("-");
+}
+async function refresh() {
+  const info = await query("/mission-control/activity");
+  const labels = { backend: "API", wallet: "Portefeuille", financial_engine: "Calcul financier",
+    provider_configuration: "Configuration du modèle", retrieval: "Recherche de documents" };
+  const states = { in_memory_fictional: "Fictif, en mémoire", available: "Disponible", enabled: "Activé",
+    disabled: "Désactivé", "NOT EXECUTED": "Non exécuté" };
+  lookup("system").replaceChildren(...Object.entries(info.system).map(([key, value]) => reading(labels[key] || key, states[value] || value)));
+  lookup("trace-count").textContent = info.events.length + " dans la fenêtre";
+  const recent = info.events.slice(0,5).filter((entry) => Number.isFinite(entry.duration_ms));
+  const max = Math.max(1, ...recent.map((entry) => entry.duration_ms));
+  lookup("latency").replaceChildren(...(recent.length ? recent.map((entry) => {
+    const row = element("div", null, "mission-bar");
+    const meter = element("meter");
+    meter.max = max;
+    meter.value = entry.duration_ms;
+    meter.setAttribute("aria-label", entry.tool + " en millisecondes");
+    row.append(element("span", entry.tool), meter, element("b", entry.duration_ms + " ms"));
+    return row;
+  }) : [element("p", "Effectuez une action dans la démonstration pour voir sa durée.", "empty")]));
+  const body = lookup("activity-log");
+  body.replaceChildren();
+  for (const entry of info.events) {
+    const row = body.insertRow();
+    for (const item of [entry.at, entry.tool, entry.event_id ?? "—", entry.provider ?? "—", entry.duration_ms]) row.insertCell().textContent = item;
+    for (const item of [entry.status, entry.verification]) row.insertCell().append(element("span", item, "status-chip " + (/error|fail/i.test(item) ? "reversed" : "")));
+    const route = [entry.route, entry.fallback_reason, entry.usage?.input_tokens == null ? null : entry.usage.input_tokens + " → " + entry.usage.output_tokens + " jetons"].filter(Boolean);
+    if (route.length) row.cells[1].append(element("p", route.join(" · "), "hint"));
+  }
+  if (!info.events.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = 7;
+    cell.textContent = "Aucune trace pour ce processus.";
+  }
+  const evaluation = info.model_evaluation;
+  const heldout = evaluation.deterministic_held_out || evaluation.deterministic || {};
+  const regression = info.backend_regression?.v4_regression;
+  const v5 = info.v5_evaluation || {};
+  const v5Regression = info.v5_regression?.v5_regression;
+  const modelTrace = info.events.filter((event) => event.tool === "ollama.intent");
+  const measured = modelTrace.filter((event) => Number.isFinite(event.usage?.input_tokens));
+  const token = (key) => measured.length ? measured.reduce((total,event) => total + (event.usage[key] ?? 0), 0) : "Non mesuré";
+  lookup("ai-window").replaceChildren(
+    reading("Routages dans la fenêtre", info.events.filter((entry) => entry.tool === "assistant.explain").length),
+    reading("Résultats du modèle mesurés", measured.length),
+    reading("Appels évités", info.events.filter((entry) => entry.provider_avoided).length),
+    reading("Jetons entrée / sortie", measured.length ? token("input_tokens") + " / " + token("output_tokens") : "Non mesuré"),
+    reading("Replis", info.events.filter((entry) => entry.tool === "assistant.explain" && entry.fallback).length));
+  const intentText = (stage) => stage?.cases ? stage.exact + " / " + stage.cases : "Non exécuté";
+  lookup("v5-evaluation").replaceChildren(reading("Base · corpus synthétique", intentText(v5.E0)),
+    reading("Hybride · corpus synthétique", intentText(v5.E5)),
+    reading("Encodeurs · validation", [v5.E2, v5.E3].some((entry) => entry?.status === "executed_experiment") ? "Partiellement vérifié" : "Non exécuté"));
+  lookup("evaluation-summary").replaceChildren(reading("Intentions NLP exactes", heldout.exact_intent_sets == null
+    ? "Voir le rapport mesuré" : heldout.exact_intent_sets + " / " + evaluation.executed_cases),
+    reading("Pytest V4 · Rapport local", regression ? regression.passed + " réussis · " + regression.failed + " échec(s)" : "Non exécuté"),
+    reading("Pytest V5 · Rapport local", v5Regression ? v5Regression.passed + " réussis · " + v5Regression.failed + " échec(s)" : "Non exécuté"));
+  lookup("quality").textContent = JSON.stringify({ regression: info.backend_regression, scenarios: info.quality_assurance }, null, 2);
+  lookup("models").textContent = JSON.stringify({reference: info.model_evaluation, ablation: info.v5_evaluation}, null, 2);
+}
+const run = (status, action) => async () => {
+  lookup(status).textContent = "En cours…";
+  try { await action(); if (lookup(status).textContent === "En cours…") lookup(status).textContent = "Terminé."; }
+  catch (error) { lookup(status).textContent = error.message; }
+};
+lookup("reload").addEventListener("click", run("report-status", refresh));
+lookup("compare-provider").addEventListener("click", run("provider-status", async () => {
+  const id = encodeURIComponent(lookup("workspace-id").value.trim());
+  if (!id) throw Error("Créez ou indiquez un dossier fictif.");
+  const result = await query("/mission-control/evaluate/" + id, {
+    model: lookup("provider-model").value, text: lookup("provider-question").value.trim(), fictional: true,
+  }, "POST");
+  lookup("live-comparison").textContent = JSON.stringify(result, null, 2);
+  await refresh();
+}));
+run("provider-status", async () => {
+  const info = await query("/mission-control/providers");
+  lookup("provider-model").replaceChildren();
+  const installed = element("ul", null, "rows");
+  for (const model of info.models) {
+    const option = document.createElement("option");
+    option.value = model.name;
+    option.disabled = !model.eligible;
+    option.textContent = model.name + (model.eligible ? "" : " · hors périmètre");
+    lookup("provider-model").append(option);
+    const listing = element("li");
+    listing.append(element("span", model.name), element("span",
+      (model.digest?.slice(0,12) || "Version inconnue") + " · " + (model.eligible ? "Autorisé" : "Hors périmètre"), "tag"));
+    installed.append(listing);
+  }
+  lookup("versions").replaceChildren(installed.childElementCount ? installed : element("p", "Ollama ou ses modèles ne sont pas disponibles.", "empty"));
+  if (!info.models.some((model) => model.eligible)) lookup("provider-status").textContent = "NOT EXECUTED · Aucun modèle local autorisé.";
+})();
+lookup("create-lab").addEventListener("click", run("lab-status", async () => {
+  const day = localToday(), raw = lookup("raw-dossier").value.trim();
+  const data = raw ? JSON.parse(raw) : { dossier: {
+    profile: {provenance:"fictional",business:{segment:"IRREGULAR_INCOME",activity:lookup("activity").value || "Atelier de test",sector:"custom"}},
+    history:{},context:{as_of:day,observation_period:{start:day,end:day}},
+  }, opening_spendable_millimes: integer(lookup("opening").value, true), opening_reserve_millimes:0 };
+  const created = await query("/api/v1/workspaces", data, "POST");
+  lookup("workspace-id").value = created.id;
+  await refresh();
+}));
+lookup("simulate").addEventListener("click", run("lab-status", async () => {
+  const root = "/api/v1/workspaces/" + encodeURIComponent(lookup("workspace-id").value.trim());
+  const workspace = await query(root);
+  const kind = lookup("kind").value;
+  if (kind === "provider_failure") {
+    const result = await query(root + "/assistant?simulate_failure=true", {text:"وين مشاو فلوسي؟",use_provider:true}, "POST");
+    lookup("lab-status").textContent = result.source;
+  } else {
+    const eventId = lookup("event-id").value.trim() || crypto.randomUUID();
+    lookup("event-id").value = eventId;
+    const result = await query(root + "/events", { expected_version: workspace.version, event: {
+      id:eventId,kind,amount_millimes:integer(lookup("amount").value,false),occurred_on:workspace.as_of,
+    } }, "POST");
+    lookup("lab-status").textContent = result.replay ? "Événement répété. Solde conservé." : "Événement pris en compte.";
+  }
+  await refresh();
+}));
+run("report-status", refresh)();
+</script></body></html>
