@@ -3,9 +3,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+_WEAK_SECRETS = {"", "change-me-in-dev", "secret", "changeme"}
+
 
 class Settings:
-    APP_ENV: str = os.getenv("APP_ENV", "development")
+    APP_ENV: str = os.getenv("APP_ENV", "development").strip().lower()
     API_PREFIX: str = os.getenv("API_PREFIX", "/api/v1")
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "change-me-in-dev")
     JWT_ACCESS_EXPIRE_MINUTES: int = int(os.getenv("JWT_ACCESS_EXPIRE_MINUTES", "20"))
@@ -27,5 +29,13 @@ class Settings:
     DEFAULT_TX_LIMIT_MILLIMES: int = int(os.getenv("DEFAULT_TX_LIMIT_MILLIMES", "1000000"))
     DEFAULT_DAILY_LIMIT_MILLIMES: int = int(os.getenv("DEFAULT_DAILY_LIMIT_MILLIMES", "3000000"))
 
+    def validate_runtime(self) -> None:
+        if self.APP_ENV not in {"development", "dev", "test", "testing"}:
+            if self.JWT_SECRET_KEY in _WEAK_SECRETS or len(self.JWT_SECRET_KEY) < 32:
+                raise RuntimeError(
+                    "Configuration invalide hors développement : JWT_SECRET_KEY doit faire au moins 32 caractères."
+                )
+
 
 settings = Settings()
+settings.validate_runtime()
