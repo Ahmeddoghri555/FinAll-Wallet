@@ -212,3 +212,28 @@ doivent pas être transformées en réponses de succès par les modules métiers
   `Idempotency-Key` autorisés dans CORS pour les clients concernés.
 - [ ] Documenter séparément tout futur support du `jti`, de la révocation JWT,
   du stockage distribué d'idempotence ou de SQLite validé.
+
+## 7. Backend et financial-intelligence
+
+Les deux composants ont des responsabilités distinctes : `backend/` fournit
+les garde-fous transactionnels et le moteur `assess_transaction_risk`;
+`financial-intelligence/` fournit l'évaluation métier détaillée via
+`scoring.service.assess_intelligence(AssessmentRequest)`. Le pont
+`backend.app.core.intelligence_bridge.evaluate_financial_operation_with_guard`
+valide d'abord les millimes, exécute le scoring de risque et, si un
+`FinancialProfile` et un `AssessmentContext` sont fournis, construit la requête
+Pydantic attendue par le service et retourne les deux évaluations. Si aucun
+historique n'est fourni, il utilise un `FinancialHistory` vide : cela représente
+des données non observées, pas un historique financier à zéro.
+
+Le pont charge `scoring.schemas` et `scoring.service` depuis le dossier
+`financial-intelligence` ajouté au chemin d'import. `financial-intelligence/conftest.py`
+ajoute ce chemin une seule fois pour les tests du sous-projet. Depuis la racine
+du dépôt, la suite combinée s'exécute avec :
+
+```powershell
+python -m pytest -v
+```
+
+Le pont est un appel Python en processus; il ne démarre pas ni ne requiert
+l'API HTTP indépendante du sous-projet.
