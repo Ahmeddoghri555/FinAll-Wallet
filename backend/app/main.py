@@ -1,0 +1,32 @@
+﻿from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.app.core.config import settings
+
+app = FastAPI(
+    title="FinAll-Wallet API",
+    version="0.1.0",
+    docs_url=f"{settings.API_PREFIX}/docs",
+    openapi_url=f"{settings.API_PREFIX}/openapi.json",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+)
+
+
+@app.get(f"{settings.API_PREFIX}/health", tags=["System"])
+def health_check() -> dict[str, str]:
+    return {"status": "ok", "env": settings.APP_ENV}
+
+# Points de branchement pour les modules de l'équipe :
+# from backend.app.modules.identity.router import router as identity_router
+# from backend.app.modules.wallet.router import router as wallet_router
+# from backend.app.modules.behavior.router import router as behavior_router
+# app.include_router(identity_router, prefix=f"{settings.API_PREFIX}/auth", tags=["Identity"])
+# app.include_router(wallet_router, prefix=f"{settings.API_PREFIX}/wallet", tags=["Wallet"])
+# app.include_router(behavior_router, prefix=f"{settings.API_PREFIX}/behavior", tags=["Behavior"])
