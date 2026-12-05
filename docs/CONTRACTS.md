@@ -103,6 +103,34 @@ un acteur portant le rôle `ADMIN` (comparaison insensible à la casse); sinon,
 la réponse est `403`. L'UUID invalide suit le contrat de
 `parse_strict_uuid4` et renvoie `401`.
 
+### Scoring de risque
+
+`assess_transaction_risk` retourne un `RiskAssessment` avec un score entier
+borné entre 0 et 100, un niveau (`LOW`, `MEDIUM`, `HIGH`), une action
+(`ALLOW`, `STEP_UP_OR_REVIEW`, `BLOCK`) et les raisons associées. Il valide
+l'opération via `validate_millimes_amount` et lit les deux plafonds courants
+depuis `settings`.
+
+Le barème déterministe ajoute les points suivants pour chaque signal :
+
+| Signal | Points |
+| --- | ---: |
+| Montant ou cumul prévisionnel à au moins 50 % du plafond correspondant | `+10` |
+| Montant ou cumul prévisionnel à au moins 80 % du plafond correspondant | `+25` (remplace `+10`) |
+| Montant ou cumul prévisionnel supérieur au plafond correspondant | `+60` (remplace les autres points de ce ratio) |
+| 5 à 9 opérations récentes | `+20` |
+| 10 opérations récentes ou plus | `+35` (remplace `+20`) |
+| Nouveau bénéficiaire | `+15` |
+| Contexte inhabituel signalé | `+15` |
+
+Le score est plafonné à 100. `LOW` (moins de 25) entraîne `ALLOW`, `MEDIUM`
+(25 à 59) entraîne `STEP_UP_OR_REVIEW`, et `HIGH` (60 ou plus) entraîne
+`BLOCK`. Si aucun signal n'est actif, la liste `reasons` indique qu'aucun
+signal significatif n'a été détecté. Ce barème est une heuristique explicable,
+pas un modèle calibré ni un remplacement de `finance_guard` : les routes
+doivent également appliquer les limites métier, puis faire respecter l'action
+du score avant tout effet financier.
+
 ## 4. Idempotence des opérations
 
 Pour une mutation qui doit pouvoir être rejouée sans répéter ses effets,
