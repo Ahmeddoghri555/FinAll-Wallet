@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <title>Jisra AI · Votre univers financier</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/demo.js"></script>
+  <script defer src="/assets/living.js"></script>
+  <script defer src="/assets/experience.js"></script>
+  <script defer src="/assets/v5.js"></script>
+</head>
+<body class="app">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <aside class="rail">
+    <a class="brand" href="#accueil"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#brand"/></svg><span>jisra<span class="brand-ai">ai</span><small>UNIVERS FINANCIER</small></span></a>
+    <nav class="rail-nav" aria-label="Navigation principale"><a href="#accueil" data-route="accueil"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#home"/></svg><span>Accueil</span></a>
+      <a href="#portefeuille" data-route="portefeuille"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#wallet"/></svg><span>Portefeuille</span></a>
+      <a href="#intelligence" data-route="intelligence"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#dna"/></svg><span>ADN financier</span></a>
+      <a href="#avenir" data-route="avenir"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#future"/></svg><span>Future Lab</span></a>
+      <a href="#business" data-route="business"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#business"/></svg><span>Business World</span></a>
+      <a href="#assistant" data-route="assistant"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg><span>Copilot</span></a>
+      <a href="#passeport" data-route="passeport"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#passport"/></svg><span>Passeport</span></a></nav>
+    <nav class="rail-secondary" aria-label="Dossier"><a href="#dossier" data-route="dossier"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings"/></svg><span>Mon dossier</span></a><a href="#jury" data-route="jury"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><span>Parcours jury</span></a></nav>
+    <div class="rail-foot"><span class="status-dot"></span> Démonstration locale</div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#accueil"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#brand"/></svg><span>jisra<span class="brand-ai">ai</span></span></a>
+      <span id="breadcrumb">Accueil</span>
+      <a href="#dossier" class="top-profile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings"/></svg><span id="top-activity">Mon dossier</span></a>
+    </header>
+    <section class="view" data-view="accueil">
+      <header class="home-heading"><div><p class="eyebrow"><span class="status-dot"></span> MON ESPACE FINANCIER</p><h1 id="greeting" tabindex="-1">Bienvenue chez Jisra.</h1><p id="home-activity">Votre argent. Votre activité. Votre avenir.</p></div>
+        <button type="button" class="button primary" id="start-guided"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg> Créer mon activité</button>
+      </header>
+      <div class="home-grid">
+        <article class="balance-panel" id="home-wallet">
+          <div class="balance-top"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#wallet"/></svg> Trésorerie disponible</span><span class="balance-label">TND</span></div>
+          <strong id="home-spendable">—</strong>
+          <div class="balance-breakdown"><div><span>Total liquide</span><b id="home-liquid">—</b></div><div><span>Enveloppes</span><b id="home-envelopes">—</b></div><div><span>Autre réserve</span><b id="home-reserve">—</b></div></div>
+        </article>
+        <article class="surface actions-panel"><h2>Actions rapides</h2>
+          <button type="button" data-smart><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg> <span>Décrire des opérations<small>Préparer une vente ou une dépense</small></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+          <button type="button" data-operation="business_receipt"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg> <span>Recevoir un paiement<small>Simuler une vente</small></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+          <button type="button" data-operation="operating_expense"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#up"/></svg> <span>Payer une dépense<small>Depuis une enveloppe ou le disponible</small></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+          <a href="#avenir"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#future"/></svg> <span>Simuler un projet<small>Explorer les effets sur ma trésorerie</small></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+        </article>
+        <article class="surface snapshot"><div class="panel-heading"><h2>Ce mois</h2><span class="tag">Estimations</span></div><div id="home-estimate" class="home-estimate"><p class="empty">Renseignez vos recettes et dépenses pour établir une vue mensuelle.</p></div></article>
+        <article class="surface"><div class="panel-heading"><h2>À surveiller</h2><a href="#intelligence" class="text-link">Voir l’ADN <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div><div id="home-health"><p class="empty">Votre bilan apparaîtra avec votre dossier.</p></div></article>
+        <article class="surface"><div class="panel-heading"><h2>Prochaines échéances</h2><a href="#portefeuille" class="text-link">Portefeuille <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div><div id="home-commitments"><p class="empty">Aucune échéance renseignée.</p></div></article>
+        <article class="surface"><div class="panel-heading"><h2>Objectif prioritaire</h2><a href="#business" class="text-link">Mon activité <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div><div id="home-goal"><p class="empty">Ajoutez un objectif pour suivre ce qu’il reste à financer.</p></div></article>
+      </div>
+      <article class="surface score-inputs" id="daily-brief"><div class="panel-heading"><div><h2>Le point du jour</h2><p id="brief-date" class="hint"></p></div><button id="brief-language" type="button" class="button secondary" lang="ar" dir="rtl" aria-pressed="false">بالتونسي</button></div><div id="brief-content" aria-live="polite"><p class="empty">Ouvrez un portefeuille pour voir les paiements et les prochaines décisions.</p></div></article>
+    </section>
+    <section class="view" data-view="portefeuille" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#wallet"/></svg></span><h1 tabindex="-1">Portefeuille</h1><p>Encaissements, enveloppes et paiements fictifs.</p></div><div class="score-controls"><button type="button" class="button primary" data-smart>Décrire des opérations</button><button type="button" class="button secondary" data-operation="business_receipt">Saisie manuelle</button><button type="button" class="button secondary" data-operation="debt_repayment">Payer un engagement</button></div></header>
+      <section id="portefeuille" class="panel living-panel" aria-labelledby="wallet-title">
+      <div class="panel-heading">
+        <div><h2 id="wallet-title">Vue du solde</h2><p class="hint" id="workspace-meta">Atelier fictif · Les montants restent dans la démonstration.</p></div>
+        <button id="open-workspace" class="button secondary" type="button">Ouvrir le portefeuille</button>
+      </div>
+      <p id="living-status" class="feedback" role="status"></p>
+      <p id="wallet-brief" class="hint"></p>
+      <div id="living-summary" aria-live="polite"><p class="empty">Ouvrez un dossier pour voir son disponible et ses échéances.</p></div>
+      <details id="wallet-controls" class="result-block">
+        <summary>Hypothèses et réserves</summary>
+        <div id="living-controls" class="grid score-inputs"></div>
+        <button id="save-living" type="button" class="button secondary score-inputs">Actualiser le portefeuille</button>
+      </details>
+      
+      <div id="allocation" aria-live="polite"></div>
+      <div id="wallet-history"></div>
+    </section>
+    </section>
+    <section class="view" data-view="intelligence" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#dna"/></svg></span><h1 tabindex="-1">ADN financier</h1><p>Explorez les six dimensions de votre activité et les preuves qui les éclairent.</p></div></header>
+      <section class="panel" id="intelligence" aria-labelledby="intelligence-title">
+      <div class="panel-heading"><h2 id="intelligence-title">Scores et ADN financier</h2></div>
+      <p class="hint">Scores heuristiques expérimentaux. Ils ne donnent ni probabilité de défaut ni décision de prêt.</p>
+      <div id="intelligence-results" class="score-inputs" aria-live="polite">
+        <p class="empty">Calculez la synthèse pour analyser ce dossier.</p>
+      </div>
+    </section>
+      <section class="panel" id="resultats" aria-labelledby="results-title">
+      <div class="panel-heading">
+        <div><h2 id="results-title">Synthèse financière</h2><p class="hint">La synthèse est calculée à partir du dossier et de la période sélectionnée.</p></div>
+        <button id="assess" class="button primary" type="button">Calculer la synthèse</button>
+      </div>
+      <p id="assessment-status" class="feedback" role="status"></p>
+      <div id="results" aria-live="polite"><p class="empty">Calculez la synthèse pour voir les résultats.</p></div>
+    </section>
+    </section>
+    <section class="view" data-view="avenir" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#future"/></svg></span><h1 tabindex="-1">Future Lab</h1><p>Comparez vos décisions sur une même ligne du temps. Les résultats sont des projections.</p></div><a href="#financement" class="button secondary">Financer un objectif</a></header>
+      <section id="avenir" class="panel living-panel" aria-labelledby="future-title">
+      <div class="panel-heading"><div><h2 id="future-title">Machine à remonter le temps</h2></div></div>
+      <div class="future-layout"><form id="future-form">
+        <div class="time-input"><label for="time-horizon">Horizon <output id="time-label">3 mois</output></label>
+          <input type="range" id="time-horizon" min="0" max="6" value="3" step="1" aria-valuetext="3 mois"></div>
+        <div id="future-fields" class="grid grid-three score-inputs"></div><details class="advanced"><summary>Hypothèses avancées</summary><div id="future-advanced" class="grid grid-three score-inputs"></div></details>
+        <button class="button primary score-inputs" type="submit">Comparer les scénarios</button>
+        <p id="future-status" class="feedback" role="status"></p>
+      </form>
+      <div id="future-results" aria-live="polite"><p class="empty">Comparez les scénarios pour afficher les projections.</p></div></div>
+    </section>
+    </section>
+    <section class="view" data-view="financement" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#goal"/></svg></span><h1 tabindex="-1">Financer un objectif</h1><p>Comparez vos propres options de financement.</p></div><a class="button secondary" href="#avenir">Retour au Future Lab</a></header>
+      <div class="finance-layout"><article class="surface"><h2>Que souhaitez-vous réaliser ?</h2><div id="finance-fields" class="grid score-inputs"></div><div class="score-controls score-inputs"><button class="button primary" id="run-finance">Comparer les options</button><a class="button secondary" href="#dossier">Saisir les conditions d’une offre</a></div><p class="feedback" id="finance-status" role="status"></p></article>
+      <div id="finance-results" aria-live="polite"><p class="empty">Indiquez un objectif ou un coût pour explorer le financement.</p></div></div>
+    </section>
+    <section class="view" data-view="business" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#business"/></svg></span><h1 tabindex="-1">Business World</h1><p>Parcourez votre activité, vos engagements et les investissements à l’étude.</p></div><a class="button primary" href="#avenir">Simuler un investissement</a></header>
+      <div id="world-results" aria-live="polite"></div>
+    </section>
+    <section class="view" data-view="assistant" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg></span><h1 tabindex="-1">Jisra Copilot</h1><p>Interrogez vos données et poursuivez la discussion en français ou en arabe.</p></div></header>
+      <article class="surface chat">
+        <div class="chat-head"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg></span><div><h2>Copilot</h2><p class="hint">Outils financiers du dossier</p></div><button type="button" class="button secondary" id="assistant-reset">Nouvelle conversation</button></div>
+        <div id="assistant-result" class="chat-log" aria-live="polite" role="log"></div>
+        <div class="score-controls"><button class="button secondary" type="button" data-smart>Préparer une vente ou une dépense</button><button class="button secondary" type="button" id="copilot-onboard">Décrire mon activité</button><a href="#avenir" class="button secondary">Simuler un projet</a></div>
+        <div id="chat-suggestions" class="score-controls"><button type="button" class="button secondary" data-question="Quelle est ma trésorerie mensuelle ?">Trésorerie mensuelle</button><button type="button" class="button secondary" data-question="Quels risques ce mois ?">Risques du mois</button><button type="button" class="button secondary" dir="rtl" data-question="قداش عندي سيولة؟">قداش عندي سيولة؟</button></div>
+        <form id="assistant-form"><label class="chat-composer"><span class="sr-only">Question à Copilot</span><textarea id="assistant-question" rows="2" maxlength="400" required placeholder="Écrivez votre question…" dir="auto"></textarea></label><div class="composer-controls"><label class="choice-line"><input type="checkbox" id="assistant-provider"> Essayer un modèle local</label><button type="submit" class="button primary"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#up"/></svg> Envoyer</button></div></form>
+        <p id="assistant-status" class="feedback" role="status"></p>
+      </article>
+    </section>
+    <section class="view" data-view="passeport" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#passport"/></svg></span><h1 tabindex="-1">Passeport financier</h1><p>Identité financière fictive à partager lors d’un entretien.</p></div></header>
+      <section id="passeport" class="panel living-panel" aria-labelledby="passport-title">
+      <div class="panel-heading"><div><h2 id="passport-title">Passeport financier</h2><p class="hint">Synthèse fictive du dossier pour préparer un entretien.</p></div>
+        <button id="create-passport" type="button" class="button secondary">Préparer le passeport</button></div>
+      <div id="passport-result" aria-live="polite"></div>
+    </section>
+    </section>
+    <section class="view" data-view="dossier" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings"/></svg></span><h1 tabindex="-1">Mon dossier</h1><p>Gérez les brouillons, les hypothèses et les preuves historiques.</p></div></header>
+      <section class="panel" id="dossier" aria-labelledby="dossier-title">
+      <div class="panel-heading">
+        <h2 id="dossier-title">Dossier</h2>
+        <button id="new-profile" class="button secondary" type="button">Nouveau dossier</button>
+      </div>
+      <div class="grid">
+        <label>Brouillons locaux<select id="profile-select" aria-label="Brouillons locaux"></select></label>
+        <label>Charger un exemple fictif<select id="fixture-select"><option value="">Choisir un exemple</option></select></label>
+      </div>
+      <p id="storage-status" class="feedback" role="status"></p>
+    </section>
+      <details class="surface advanced" open><summary>Profil, activité et conditions d’offre</summary><section class="panel" id="profil" aria-labelledby="profile-title">
+      <div class="panel-heading"><h2 id="profile-title">Profil et activité</h2></div>
+      <div id="profile-fields" class="grid"></div>
+      <h3>Questionnaire</h3>
+      <div id="questionnaire" class="grid" aria-live="polite"></div>
+      <p id="questionnaire-status" class="feedback" role="status"></p>
+      <div id="profile-records" class="record-collections"></div>
+      <details class="result-block" id="financing-details">
+        <summary>Conditions du financement demandé</summary>
+        <p class="hint">Saisissez uniquement les conditions de l’offre fictive. Indiquez zéro pour un coût expressément nul.</p>
+        <div id="financing-fields" class="grid score-inputs"></div>
+        <div id="financing-schedule" class="score-inputs"></div>
+      </details>
+    </section></details>
+      <details class="surface advanced"><summary>Historique et couverture des données</summary><section class="panel" id="historique" aria-labelledby="history-title">
+      <div class="panel-heading"><h2 id="history-title">Historique financier</h2></div>
+      <div id="context-fields" class="grid grid-three"></div>
+      <fieldset>
+        <legend>Données complètes sur la période</legend>
+        <p class="hint">Cochez une catégorie si vous avez enregistré toutes ses opérations pour la période. Une catégorie complète sans opération donne un total de zéro.</p>
+        <div class="checks" id="coverage"></div>
+      </fieldset>
+      <div id="history-records" class="record-collections"></div>
+    </section></details>
+    </section>
+    <section class="view" data-view="jury" hidden>
+      <header class="view-header"><div><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></span><h1 tabindex="-1">Parcours jury</h1><p>Une entreprise fictive, des décisions modifiables et des résultats recalculés.</p></div></header>
+      <div id="jury-steps" class="jury-grid"></div>
+      <div class="score-controls score-inputs"><button class="button primary" id="start-jury"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg> Commencer avec un récit fictif</button><a class="button secondary" href="/mission-control">Mission Control (si activé)</a></div>
+    </section>
+    <dialog id="event-dialog" aria-labelledby="event-title">
+      <div class="panel-heading"><h2 id="event-title">Opération fictive</h2><button type="button" class="button secondary" data-close="event-dialog">Fermer</button></div>
+      <p class="hint">Les opérations modifient uniquement ce portefeuille de démonstration.</p>
+      <div id="manual-opening"></div>
+      <form id="event-form" class="event-box" hidden>
+        <div class="event-heading"><h3>Simuler une opération</h3><p class="hint">Une vente confirmée déclenche une proposition de répartition.</p></div>
+        <div id="event-fields" class="grid"></div>
+        <div class="score-controls score-inputs"><button class="button primary" type="submit">Confirmer l’opération fictive</button><button class="button secondary" id="replay-event" type="button" hidden>Tester le même événement</button><button type="button" class="button secondary" id="confirm-pending-event" hidden>Confirmer l’opération en attente</button></div>
+      </form>
+      <p id="event-status" class="feedback" role="status"></p>
+    </dialog>
+    <dialog id="smart-dialog" aria-labelledby="smart-title">
+      <div class="panel-heading"><div><p class="eyebrow">JISRA COPILOT</p><h2 id="smart-title">Décrire des opérations</h2></div><button class="button secondary" type="button" data-close="smart-dialog">Fermer</button></div>
+      <form id="smart-form">
+        <label>Une vente, une dépense ou un achat<textarea id="smart-text" maxlength="400" rows="3" dir="auto" placeholder="Aujourd’hui j’ai vendu 4 articles à 25 DT par unité…"></textarea></label>
+        <p class="hint">« Aujourd’hui » suit la date du portefeuille fictif. Jisra vous demande de confirmer chaque mouvement.</p>
+        <div class="score-controls score-inputs"><button class="button primary" type="submit">Préparer les opérations</button><button class="button secondary" type="button" id="smart-manual">Saisir à la main</button></div>
+      </form>
+      <div id="smart-opening"></div>
+      <p id="smart-status" class="feedback" role="status"></p>
+      <div id="smart-autopilot"></div>
+      <div id="smart-results" class="score-inputs" aria-live="polite"></div>
+    </dialog>
+    <dialog id="more-dialog" aria-labelledby="more-title"><div class="panel-heading"><h2 id="more-title">Explorer Jisra</h2><button type="button" class="button secondary" data-close="more-dialog">Fermer</button></div><nav class="more-nav" aria-label="Autres destinations"><a href="#intelligence" data-route="intelligence"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#dna"/></svg><span>ADN financier</span></a><a href="#business" data-route="business"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#business"/></svg><span>Business World</span></a><a href="#passeport" data-route="passeport"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#passport"/></svg><span>Passeport</span></a><a href="#financement" data-route="financement"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#goal"/></svg><span>Financer un objectif</span></a><a href="#dossier" data-route="dossier"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings"/></svg><span>Mon dossier</span></a><a href="#jury" data-route="jury"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><span>Parcours jury</span></a></nav></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigation mobile"><a href="#accueil" data-route="accueil"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#home"/></svg><span>Accueil</span></a><a href="#portefeuille" data-route="portefeuille"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#wallet"/></svg><span>Portefeuille</span></a><a href="#avenir" data-route="avenir"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#future"/></svg><span>Future Lab</span></a><a href="#assistant" data-route="assistant"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg><span>Copilot</span></a><button type="button" id="more-toggle" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#more"/></svg><span>Plus</span></button></nav>
+  <dialog id="guided-dialog" class="onboarding" aria-labelledby="guided-title">
+    <aside class="onboarding-rail">
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#brand"/></svg><span>jisra<span class="brand-ai">ai</span></span></div>
+      <ol id="guided-progress"><li>Découvrir mon activité</li><li>Comprendre mon argent</li><li>Bâtir mon avenir</li><li>Mon univers financier</li></ol>
+      <svg class="onboarding-art" viewBox="0 0 340 260" aria-hidden="true" fill="none"><path d="M0 216 340 46M0 240 340 70M0 264 340 94M40 260 340 118M90 260l250-118M140 260l200-94M196 260l144-70" stroke="currentColor"/><path d="M0 205c81 0 73-76 146-76s78-79 194-79M0 225c81 0 73-76 146-76s78-79 194-79" stroke="#b8f875" stroke-width="2"/><circle cx="146" cy="129" r="6" fill="#b8f875"/><circle cx="272" cy="64" r="5" fill="#47d8be"/></svg>
+      <p>Gardez les montants inconnus vides. Vous pourrez compléter votre dossier plus tard.</p>
+    </aside>
+    <form id="guided-form">
+      <div id="guided-body">
+      <header class="guided-top"><p id="guided-step-label" class="eyebrow"></p><button id="guided-close" type="button" class="button secondary">Fermer</button></header>
+      <h2 id="guided-title">Parlez-nous de votre activité.</h2>
+      <p id="guided-intro" class="hint"></p>
+      <div id="guided-conversation"><label>Votre activité, avec vos mots<textarea id="guided-description" maxlength="400" rows="4" dir="auto" placeholder="Que faites-vous ? Où travaillez-vous ? À quelle fréquence vendez-vous ?"></textarea></label>
+        <div class="score-controls score-inputs"><button type="button" class="button primary" id="preview-description"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copilot"/></svg> Lire ma description</button><button type="button" class="button secondary" id="guided-manual">Saisir manuellement</button></div>
+        <div id="guided-preview" aria-live="polite"></div>
+      </div>
+      <div id="guided-fields" class="grid score-inputs"></div>
+      <p id="guided-status" role="status" class="feedback"></p>
+      </div>
+      <div class="guided-actions"><button id="guided-back" type="button" class="button secondary">Retour</button><button id="guided-next" type="submit" class="button primary">Continuer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button></div>
+    </form>
+  </dialog>
+</body>
+</html>

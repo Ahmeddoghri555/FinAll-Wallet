@@ -1,0 +1,38 @@
+{"id":"i1","task":"intent","locale":"fr","text":"Quel est l’état de ma tresorrie ?","intents":["cashflow"],"amounts":[]}
+{"id":"i2","task":"intent","locale":"fr","text":"Montre mes dpenses du trimestre.","intents":["expenses"],"amounts":[]}
+{"id":"i3","task":"intent","locale":"fr","text":"Je cherche un financement de 900 DT.","intents":["financing"],"amounts":[900000]}
+{"id":"i4","task":"intent","locale":"fr","text":"Quelles prévisions après l’investissement dans une scie ?","intents":["forecast","investment"],"amounts":[]}
+{"id":"i5","task":"intent","locale":"ar","text":"أريد معرفة مصاريف المحل هذا الشهر.","intents":["expenses"],"amounts":[]}
+{"id":"i6","task":"intent","locale":"ar","text":"كيف نقارن التمويل؟ المبلغ ١٣٥٠ دينار.","intents":["financing"],"amounts":[1350000]}
+{"id":"i7","task":"intent","locale":"ar","text":"أريد حساب السيولة المتبقية.","intents":["cashflow"],"amounts":[]}
+{"id":"i8","task":"intent","locale":"ar","text":"أين جواز النشاط المالي؟","intents":["passport"],"amounts":[]}
+{"id":"i9","task":"intent","locale":"tn","text":"قداش دخلت هالشهر من الخدمة؟","intents":["income"],"amounts":[]}
+{"id":"i10","task":"intent","locale":"tn","text":"نحب ندخر للماكينة ونعرف السيولة.","intents":["savings","investment","cashflow"],"amounts":[]}
+{"id":"i11","task":"intent","locale":"tn","text":"فما مخاطر في الشهر الجاي؟","intents":["risks","forecast"],"amounts":[]}
+{"id":"i12","task":"intent","locale":"tn","text":"قدّاش من مصاريف عندي توا؟","intents":["expenses"],"amounts":[]}
+{"id":"i13","task":"intent","locale":"arabizi","text":"N7eb nna9es mel masrouf.","intents":["expenses"],"amounts":[]}
+{"id":"i14","task":"intent","locale":"arabizi","text":"Win mchaw el masrof ?","intents":["expenses"],"amounts":[]}
+{"id":"i15","task":"intent","locale":"arabizi","text":"Chnowa el risq fi chhar jey ?","intents":["risks","forecast"],"amounts":[]}
+{"id":"i16","task":"intent","locale":"arabizi","text":"Nheb nchouf el dossier neqs.","intents":["readiness"],"amounts":[]}
+{"id":"i17","task":"intent","locale":"mixed","text":"Current solde après masrouf ?","intents":["cashflow","expenses"],"amounts":[]}
+{"id":"i18","task":"intent","locale":"mixed","text":"Najjem nechri machine b 2200 DT ?","intents":["financing","investment"],"amounts":[2200000]}
+{"id":"i19","task":"intent","locale":"mixed","text":"Peux-tu montrer le passseport mta3i ?","intents":["passport"],"amounts":[]}
+{"id":"i20","task":"intent","locale":"mixed","text":"Explique ce que je peux faire.","intents":[],"amounts":[]}
+{"id":"t1","task":"transaction","locale":"mixed","text":"Lyom b3et 8 commandes b 35 DT l wa7da w chrit matière première b 90 DT.","operations":[["business_receipt",280000,"uncertain"],["operating_expense",90000,"uncertain"]]}
+{"id":"t2","task":"transaction","locale":"fr","text":"Aujourd’hui j’ai encaissé 130,50 DT et j’ai payé le loyer 70 DT.","operations":[["business_receipt",130500,"settled"],["operating_expense",70000,"settled"]]}
+{"id":"t3","task":"transaction","locale":"fr","text":"Vente de 118 TND le 2026-12-05, paiement en attente.","operations":[["business_receipt",118000,"pending"]]}
+{"id":"t4","task":"transaction","locale":"fr","text":"Je n’ai pas vendu 50 TND.","operations":[]}
+{"id":"t5","task":"transaction","locale":"fr","text":"J’ai acheté du stock pour 1.500 DT.","operations":[["inventory_purchase",null,"uncertain"]]}
+{"id":"t6","task":"transaction","locale":"fr","text":"J’ai acheté du stock pour 1 500 DT.","operations":[["inventory_purchase",1500000,"uncertain"]]}
+{"id":"t7","task":"transaction","locale":"fr","text":"J’ai payé 75 USD.","operations":[["operating_expense",null,"settled"]]}
+{"id":"t8","task":"transaction","locale":"fr","text":"J’ai payé environ 45 DT.","operations":[["operating_expense",null,"settled"]]}
+{"id":"t9","task":"transaction","locale":"ar","text":"اليوم قبضت ١٢٥ دينار.","operations":[["business_receipt",125000,"settled"]]}
+{"id":"t10","task":"transaction","locale":"ar","text":"اليوم شريت مواد ب ٢٢ دينار.","operations":[["operating_expense",22000,"uncertain"]]}
+{"id":"t11","task":"transaction","locale":"ar","text":"بعت ب ٦٥ دينار غير مدفوع.","operations":[["business_receipt",65000,"pending"]]}
+{"id":"t12","task":"transaction","locale":"tn","text":"البارح شريت بضاعة ب ١١٠ دينار.","operations":[["inventory_purchase",110000,"uncertain"]]}
+{"id":"t13","task":"transaction","locale":"tn","text":"ما بعتش ب ٣٠ دينار.","operations":[]}
+{"id":"t14","task":"transaction","locale":"arabizi","text":"Lyom b3et 7 commandes b 12 DT l wa7da.","operations":[["business_receipt",84000,"uncertain"]]}
+{"id":"t15","task":"transaction","locale":"arabizi","text":"Lyom khallast fournisseur 200 DT.","operations":[["operating_expense",200000,"settled"]]}
+{"id":"t16","task":"transaction","locale":"mixed","text":"3andi 1500dt fil compte ama 500dt lezemni lel fournisseur.","operations":[]}
+{"id":"t17","task":"transaction","locale":"arabizi","text":"Kol jem3a nechri matière première.","operations":[]}
+{"id":"t18","task":"transaction","locale":"fr","text":"J’ai payé un transport de 30,025 DT.","operations":[["operating_expense",null,"settled"]]}
